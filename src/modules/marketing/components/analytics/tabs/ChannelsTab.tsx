@@ -59,7 +59,7 @@ const campaignBreakdown = [
   {
     campaign: "Torre Marina - Property Showcase",
     channel: "Meta Ads",
-    spend: "€10,280",
+    spend: "€10,000",
     leads: 118,
     cpl: "€87.12",
     ctr: "3.2%",
