@@ -15,7 +15,7 @@ const Auth = () => {
 
   const handleSuccess = () => {
     // Navigate to dashboard after successful authentication
-    navigate("/dashboard");
+    navigate("/demo-login");
   };
 
   return <AuthForm mode={getInitialMode()} onSuccess={handleSuccess} />;
