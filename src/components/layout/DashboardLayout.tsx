@@ -343,30 +343,30 @@ export default function DashboardLayout() {
       )}
 
       {/* Main content area */}
-      <div className="flex-1 lg:pl-64">
+      <div className="flex-1 lg:pl-64 min-w-0 overflow-hidden">
         {/* Top navigation */}
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-card px-4 shadow-sm lg:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-card px-4 shadow-sm lg:px-6 min-w-0">
           <Button
             variant="ghost"
             size="icon"
-            className="lg:hidden"
+            className="lg:hidden shrink-0"
             onClick={() => setSidebarOpen(true)}
           >
             <Menu className="h-6 w-6" />
           </Button>
           
-          <div className="flex-1 flex items-center gap-4">
-            <div className="relative flex-1 max-w-md">
+          <div className="flex-1 flex items-center gap-4 min-w-0">
+            <div className="relative flex-1 max-w-md min-w-0">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 type="search"
                 placeholder="Search..."
-                className="pl-9"
+                className="pl-9 w-full"
               />
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="relative">
@@ -419,8 +419,10 @@ export default function DashboardLayout() {
         </header>
 
         {/* Page content */}
-        <main className="flex-1 p-4 lg:p-6">
-          <Outlet />
+        <main className="flex-1 p-4 lg:p-6 min-w-0 overflow-x-hidden">
+          <div className="w-full max-w-full min-w-0 break-words">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

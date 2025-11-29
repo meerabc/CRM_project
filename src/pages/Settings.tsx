@@ -1,13 +1,32 @@
+import { useState } from "react";
+import * as React from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { User, Building2, Bell, Shield, CreditCard } from "lucide-react";
 import SettingsUsers from "./SettingsUsers";
 
+const tabs = [
+  { value: "users", label: "Users", icon: User },
+  { value: "company", label: "Company", icon: Building2 },
+  { value: "notifications", label: "Notifications", icon: Bell },
+  { value: "security", label: "Security", icon: Shield },
+  { value: "billing", label: "Billing", icon: CreditCard },
+];
+
 export default function Settings() {
+  const [activeTab, setActiveTab] = useState("users");
+
   return (
     <div className="space-y-6">
       <div>
@@ -17,28 +36,34 @@ export default function Settings() {
         </p>
       </div>
 
-      <Tabs defaultValue="users" className="space-y-6">
-        <TabsList>
-          <TabsTrigger value="users">
-            <User className="h-4 w-4 mr-2" />
-            Users
-          </TabsTrigger>
-          <TabsTrigger value="company">
-            <Building2 className="h-4 w-4 mr-2" />
-            Company
-          </TabsTrigger>
-          <TabsTrigger value="notifications">
-            <Bell className="h-4 w-4 mr-2" />
-            Notifications
-          </TabsTrigger>
-          <TabsTrigger value="security">
-            <Shield className="h-4 w-4 mr-2" />
-            Security
-          </TabsTrigger>
-          <TabsTrigger value="billing">
-            <CreditCard className="h-4 w-4 mr-2" />
-            Billing
-          </TabsTrigger>
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+        {/* Mobile Dropdown - visible on screens < 640px (sm) */}
+        <div className="block sm:hidden">
+          <Select value={activeTab} onValueChange={setActiveTab}>
+            <SelectTrigger className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {tabs.map((tab) => (
+                <SelectItem key={tab.value} value={tab.value}>
+                  <div className="flex items-center">
+                    <tab.icon className="h-4 w-4 mr-2" />
+                    {tab.label}
+                  </div>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Desktop Tabs - visible on screens >= 640px (sm) */}
+        <TabsList className="hidden sm:inline-flex">
+          {tabs.map((tab) => (
+            <TabsTrigger key={tab.value} value={tab.value}>
+              <tab.icon className="h-4 w-4 mr-2" />
+              {tab.label}
+            </TabsTrigger>
+          ))}
         </TabsList>
 
         {/* Users Tab */}
@@ -65,7 +90,7 @@ export default function Settings() {
                 <Label htmlFor="website">Website</Label>
                 <Input id="website" placeholder="https://example.com" />
               </div>
-              <Button className="bg-primary hover:bg-primary/90">Save Changes</Button>
+              <Button className="mx-auto block sm:m-0 bg-primary hover:bg-primary/90">Save Changes</Button>
             </CardContent>
           </Card>
         </TabsContent>
