@@ -155,12 +155,12 @@ export default function Activities() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Activities</h1>
           <p className="text-muted-foreground mt-1">Track all client interactions and tasks</p>
         </div>
-        <Button className="bg-primary hover:bg-primary/90" onClick={() => setNewActivityOpen(true)}>
+        <Button className="bg-primary hover:bg-primary/90 self-end sm:self-auto" onClick={() => setNewActivityOpen(true)}>
           <Plus className="mr-2 h-4 w-4" />
           New Activity
         </Button>
@@ -174,7 +174,7 @@ export default function Activities() {
             <span className="text-sm text-muted-foreground">Filters:</span>
           </div>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="flex-1 min-w-[140px]">
               <SelectValue placeholder="Type" />
             </SelectTrigger>
             <SelectContent>
@@ -186,7 +186,7 @@ export default function Activities() {
             </SelectContent>
           </Select>
           <Select value={relatedTypeFilter} onValueChange={setRelatedTypeFilter}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="flex-1 min-w-[140px]">
               <SelectValue placeholder="Related To" />
             </SelectTrigger>
             <SelectContent>
@@ -196,7 +196,7 @@ export default function Activities() {
             </SelectContent>
           </Select>
           <Select value={assigneeFilter} onValueChange={setAssigneeFilter}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="flex-1 min-w-[140px]">
               <SelectValue placeholder="Assignee" />
             </SelectTrigger>
             <SelectContent>
@@ -209,7 +209,7 @@ export default function Activities() {
             </SelectContent>
           </Select>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="flex-1 min-w-[140px]">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -220,7 +220,7 @@ export default function Activities() {
             </SelectContent>
           </Select>
           <Select value={priorityFilter} onValueChange={setPriorityFilter}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="flex-1 min-w-[140px]">
               <SelectValue placeholder="Priority" />
             </SelectTrigger>
             <SelectContent>
@@ -268,7 +268,22 @@ export default function Activities() {
         </div>
 
         <Tabs value={viewMode} onValueChange={(v: any) => setViewMode(v)}>
-          <TabsList>
+          {/* Mobile Dropdown - visible on screens < 640px (sm) */}
+          <div className="block sm:hidden">
+            <Select value={viewMode} onValueChange={(v: any) => setViewMode(v)}>
+              <SelectTrigger className="w-[288px]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="list">List</SelectItem>
+                <SelectItem value="cards">Cards</SelectItem>
+                <SelectItem value="calendar">Calendar</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Desktop Tabs - visible on screens >= 640px (sm) */}
+          <TabsList className="hidden sm:grid w-full grid-cols-3">
             <TabsTrigger value="list">
               <LayoutList className="h-4 w-4 mr-2" />
               List

@@ -49,14 +49,14 @@ export default function Users() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Users</h1>
           <p className="text-muted-foreground mt-1">
             Manage user accounts, roles, and permissions
           </p>
         </div>
-        <Button onClick={handleCreateNew}>
+        <Button onClick={handleCreateNew} className="self-end sm:self-auto">
           <Plus className="h-4 w-4 mr-2" />
           New User
         </Button>
@@ -114,3 +114,6 @@ export default function Users() {
     </div>
   );
 }
+
+
+

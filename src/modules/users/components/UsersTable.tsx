@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { MoreHorizontal, Mail, Ban, CheckCircle } from 'lucide-react';
 import { User } from '@/types/users';
 import { Badge } from '@/components/ui/badge';
@@ -30,12 +31,25 @@ interface UsersTableProps {
 }
 
 export default function UsersTable({ users, isLoading, onEdit, onRefresh }: UsersTableProps) {
+  const dropdownRefs = useRef<HTMLDivElement[]>([]);
+
+  // Hide all dropdowns on window resize
+  useEffect(() => {
+    const handleResize = () => {
+      dropdownRefs.current.forEach((el) => {
+        if (el) el.classList.add('hidden');
+      });
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const handleDisableToggle = async (userId: string) => {
     try {
       await disableUser(userId);
       toast.success('User status updated');
       onRefresh();
-    } catch (error) {
+    } catch {
       toast.error('Failed to update user status');
     }
   };
@@ -45,63 +59,78 @@ export default function UsersTable({ users, isLoading, onEdit, onRefresh }: User
       await sendInvite(userId);
       toast.success('Invitation sent successfully');
       onRefresh();
-    } catch (error) {
+    } catch {
       toast.error('Failed to send invitation');
     }
   };
 
-  const getInitials = (user: User) => {
-    return `${user.firstName[0]}${user.lastName[0]}`.toUpperCase();
-  };
+  const getInitials = (user: User) =>
+    `${user.firstName[0]}${user.lastName[0]}`.toUpperCase();
 
   const getRoleBadgeVariant = (role: User['role']) => {
     switch (role) {
-      case 'DEVELOPER': return 'default';
-      case 'AGENT': return 'secondary';
-      case 'CUSTOMER': return 'outline';
+      case 'DEVELOPER':
+        return 'default';
+      case 'AGENT':
+        return 'secondary';
+      case 'CUSTOMER':
+        return 'outline';
     }
   };
 
   const getStatusBadgeVariant = (status: User['status']) => {
     switch (status) {
-      case 'ACTIVE': return 'default';
-      case 'INVITED': return 'secondary';
-      case 'DISABLED': return 'outline';
+      case 'ACTIVE':
+        return 'default';
+      case 'INVITED':
+        return 'secondary';
+      case 'DISABLED':
+        return 'outline';
     }
   };
 
-  const renderUserActions = (user: User) => (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon">
-          <MoreHorizontal className="h-4 w-4" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => onEdit(user.id)}>
-          Edit
-        </DropdownMenuItem>
-        {user.status === 'INVITED' && (
-          <DropdownMenuItem onClick={() => handleResendInvite(user.id)}>
-            <Mail className="h-4 w-4 mr-2" />
-            Resend Invite
-          </DropdownMenuItem>
-        )}
-        <DropdownMenuItem onClick={() => handleDisableToggle(user.id)}>
-          {user.status === 'DISABLED' ? (
-            <>
-              <CheckCircle className="h-4 w-4 mr-2" />
-              Enable
-            </>
-          ) : (
-            <>
-              <Ban className="h-4 w-4 mr-2" />
-              Disable
-            </>
+  const renderUserActions = (user: User, isMobile: boolean) => (
+    <div className={isMobile ? 'md:hidden' : 'hidden md:block'}>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon">
+            <MoreHorizontal className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+
+        <DropdownMenuContent
+          align="end"
+          ref={(el) => {
+            if (el && !dropdownRefs.current.includes(el)) {
+              dropdownRefs.current.push(el);
+            }
+          }}
+        >
+          <DropdownMenuItem onClick={() => onEdit(user.id)}>Edit</DropdownMenuItem>
+
+          {user.status === 'INVITED' && (
+            <DropdownMenuItem onClick={() => handleResendInvite(user.id)}>
+              <Mail className="h-4 w-4 mr-2" />
+              Resend Invite
+            </DropdownMenuItem>
           )}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+
+          <DropdownMenuItem onClick={() => handleDisableToggle(user.id)}>
+            {user.status === 'DISABLED' ? (
+              <>
+                <CheckCircle className="h-4 w-4 mr-2" />
+                Enable
+              </>
+            ) : (
+              <>
+                <Ban className="h-4 w-4 mr-2" />
+                Disable
+              </>
+            )}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
   );
 
   if (isLoading) {
@@ -124,7 +153,7 @@ export default function UsersTable({ users, isLoading, onEdit, onRefresh }: User
 
   return (
     <>
-      {/* Mobile Card View - visible on screens < 768px */}
+      {/* Mobile Card View- visible on screens < 768px * */}
       <div className="block md:hidden space-y-3">
         {users.map((user) => (
           <Card key={user.id} className="overflow-hidden">
@@ -143,9 +172,10 @@ export default function UsersTable({ users, isLoading, onEdit, onRefresh }: User
                     <div className="text-xs text-muted-foreground truncate">{user.email}</div>
                   </div>
                 </div>
-                {renderUserActions(user)}
+
+                {renderUserActions(user, true)}
               </div>
-              
+
               <div className="mt-4 flex flex-wrap gap-2 items-center">
                 <Badge variant={getRoleBadgeVariant(user.role)} className="text-xs">
                   {user.role}
@@ -163,6 +193,7 @@ export default function UsersTable({ users, isLoading, onEdit, onRefresh }: User
                     {user.assignedUnitIds?.length || 0} units
                   </span>
                 </div>
+
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Last Login:</span>
                   <span>
@@ -179,7 +210,7 @@ export default function UsersTable({ users, isLoading, onEdit, onRefresh }: User
         ))}
       </div>
 
-      {/* Desktop Table View - visible on screens >= 768px */}
+      {/* Desktop Table View */}
       <div className="hidden md:block rounded-lg border bg-card overflow-hidden">
         <Table>
           <TableHeader>
@@ -192,6 +223,7 @@ export default function UsersTable({ users, isLoading, onEdit, onRefresh }: User
               <TableHead className="w-[15%] text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
+
           <TableBody>
             {users.map((user) => (
               <TableRow key={user.id}>
@@ -202,6 +234,7 @@ export default function UsersTable({ users, isLoading, onEdit, onRefresh }: User
                         {getInitials(user)}
                       </AvatarFallback>
                     </Avatar>
+
                     <div className="min-w-0 flex-1">
                       <div className="font-medium truncate">
                         {user.firstName} {user.lastName}
@@ -210,22 +243,26 @@ export default function UsersTable({ users, isLoading, onEdit, onRefresh }: User
                     </div>
                   </div>
                 </TableCell>
+
                 <TableCell>
                   <Badge variant={getRoleBadgeVariant(user.role)} className="text-xs whitespace-nowrap">
                     {user.role}
                   </Badge>
                 </TableCell>
+
                 <TableCell>
                   <Badge variant={getStatusBadgeVariant(user.status)} className="text-xs whitespace-nowrap">
                     {user.status}
                   </Badge>
                 </TableCell>
+
                 <TableCell>
                   <div className="text-sm break-words">
                     {user.assignedProjectIds?.length || 0} projects,{' '}
                     {user.assignedUnitIds?.length || 0} units
                   </div>
                 </TableCell>
+
                 <TableCell>
                   <div className="text-sm text-muted-foreground break-words">
                     {user.lastLoginAt
@@ -235,8 +272,9 @@ export default function UsersTable({ users, isLoading, onEdit, onRefresh }: User
                       : '—'}
                   </div>
                 </TableCell>
+
                 <TableCell className="text-right">
-                  {renderUserActions(user)}
+                  {renderUserActions(user, false)}
                 </TableCell>
               </TableRow>
             ))}

@@ -89,12 +89,12 @@ export default function Commissions() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:gap-0 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Commissions</h1>
           <p className="text-muted-foreground mt-1">Track sales commissions and payouts</p>
         </div>
-        <div className="flex gap-2">
+        <div className="w-full sm:w-auto self-center flex justify-center gap-2">
           <Popover>
             <PopoverTrigger asChild>
               <Button variant="outline" className={cn('w-[140px] justify-start text-left font-normal', !dateFrom && 'text-muted-foreground')}>
@@ -243,7 +243,7 @@ export default function Commissions() {
       {/* Quick Links */}
       <Card className="p-6">
         <h3 className="text-lg font-semibold mb-4">Quick Actions</h3>
-        <div className="flex gap-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:gap-4">
           <Button onClick={() => navigate('/commissions/agents')}>View Agents</Button>
           <Button onClick={() => navigate('/commissions/projects')} variant="outline">
             View Projects

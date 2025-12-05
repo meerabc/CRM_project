@@ -185,7 +185,7 @@ export default function ProjectEditPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background p-8 space-y-6">
+    <div className="min-h-screen bg-background sm:p-8 space-y-6">
       <BreadcrumbNav
         items={[
           { label: "Projects", href: "/projects" },
@@ -194,14 +194,14 @@ export default function ProjectEditPage() {
         ]}
       />
 
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
         <div>
           <h1 className="text-3xl font-bold">Edit Project</h1>
           <p className="text-muted-foreground mt-1">
             Update project details, units, and configurations
           </p>
         </div>
-        <Button variant="outline" onClick={() => navigate(`/projects/${projectId}/details`)}>
+        <Button className="self-end sm:self-auto" variant="outline" onClick={() => navigate(`/projects/${projectId}/details`)}>
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back to Details
         </Button>
