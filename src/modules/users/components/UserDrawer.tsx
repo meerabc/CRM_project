@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { X } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -8,6 +7,13 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { getUser, upsertUser, getRoleDefaults } from '@/services/usersService';
 import { User, UserRole, Permission } from '@/types/users';
 import { toast } from 'sonner';
@@ -125,18 +131,29 @@ export default function UserDrawer({ open, onClose, userId }: UserDrawerProps) {
     <Sheet open={open} onOpenChange={onClose}>
       <SheetContent className="sm:max-w-2xl overflow-y-auto">
         <SheetHeader className="pb-4 border-b">
-          <div className="flex items-center justify-between">
-            <SheetTitle>
-              {userId ? 'Edit User' : 'Create New User'}
-            </SheetTitle>
-            <Button variant="ghost" size="icon" onClick={onClose}>
-              <X className="h-4 w-4" />
-            </Button>
-          </div>
+          <SheetTitle>
+            {userId ? 'Edit User' : 'Create New User'}
+          </SheetTitle>
         </SheetHeader>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-6">
-          <TabsList className="grid w-full grid-cols-4">
+          {/* Mobile Dropdown - visible on screens < 768px (md) */}
+          <div className="block md:hidden">
+            <Select value={activeTab} onValueChange={setActiveTab}>
+              <SelectTrigger className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="profile">Profile</SelectItem>
+                <SelectItem value="roles">Roles & Access</SelectItem>
+                <SelectItem value="assignments">Assignments</SelectItem>
+                <SelectItem value="notifications">Notifications</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Desktop Tabs - visible on screens >= 768px (md) */}
+          <TabsList className="hidden md:grid w-full grid-cols-4">
             <TabsTrigger value="profile">Profile</TabsTrigger>
             <TabsTrigger value="roles">Roles & Access</TabsTrigger>
             <TabsTrigger value="assignments">Assignments</TabsTrigger>
@@ -177,7 +194,7 @@ export default function UserDrawer({ open, onClose, userId }: UserDrawerProps) {
           </TabsContent>
         </Tabs>
 
-        <div className="flex justify-end gap-3 pt-6 border-t mt-6">
+        <div className="flex justify-center flex-col sm:flex-row sm:justify-end gap-3 pt-6 border-t mt-6">
           <Button variant="outline" onClick={onClose}>
             Cancel
           </Button>

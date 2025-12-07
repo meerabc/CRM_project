@@ -103,7 +103,7 @@ export default function AssignmentsTab({
       {/* Projects */}
       <div className="space-y-3">
         <Label>Assigned Projects</Label>
-        <div className="flex gap-2">
+        <div className="flex flex-col items-end sm:flex-row gap-2">
           <Select value={selectedProject} onValueChange={setSelectedProject}>
             <SelectTrigger className="flex-1">
               <SelectValue placeholder="Select a project..." />
@@ -116,12 +116,12 @@ export default function AssignmentsTab({
               ))}
             </SelectContent>
           </Select>
-          <Button
+          <Button className="w-fit"
             onClick={handleAddProject}
             disabled={!selectedProject}
           >
             Add
-          </Button>
+          </Button> 
         </div>
         <div className="flex flex-wrap gap-2">
           {assignedProjectIds.map(projectId => {

@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import DashboardLayout from "./components/layout/DashboardLayout";
 import Dashboard from "./pages/Dashboard";
@@ -41,7 +41,6 @@ import CompanyKPIs from "./pages/economics/CompanyKPIs";
 import HRProductivity from "./pages/economics/HRProductivity";
 import ManagementControl from "./pages/economics/ManagementControl";
 import SettingsTaxonomy from "./pages/economics/SettingsTaxonomy";
-import Landing from "./pages/Landing";
 import DemoLogin from "./pages/DemoLogin";
 import Auth from "./pages/Auth";
 
@@ -72,7 +71,7 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           {/* Public Routes */}
-          <Route path="/" element={<Landing />} />
+          <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/demo-login" element={<DemoLogin />} />
           <Route path="/login" element={<Auth />} />
           <Route path="/signup" element={<Auth />} />
