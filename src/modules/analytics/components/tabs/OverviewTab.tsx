@@ -73,7 +73,7 @@ export default function OverviewTab({ data, scopeType, scopeName }: OverviewTabP
       </div>
 
       {/* Charts Row 1 */}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="flex flex-col gap-4 md:grid md:grid-cols-2">
         {/* Weekly Trends */}
         <Card className="shadow">
           <CardHeader>
@@ -86,10 +86,10 @@ export default function OverviewTab({ data, scopeType, scopeName }: OverviewTabP
                 won: { label: "Won", color: "hsl(var(--chart-2))" },
                 lost: { label: "Lost", color: "hsl(var(--chart-3))" },
               }}
-              className="h-[300px]"
+              className="xl:h-[300px] h-[250px] w-full"
             >
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={data.weeklyTrends}>
+                <LineChart data={data.weeklyTrends} >
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                   <XAxis dataKey="week" stroke="hsl(var(--muted-foreground))" />
                   <YAxis stroke="hsl(var(--muted-foreground))" />
@@ -114,7 +114,7 @@ export default function OverviewTab({ data, scopeType, scopeName }: OverviewTabP
               config={{
                 value: { label: "Leads", color: "hsl(var(--primary))" },
               }}
-              className="h-[300px]"
+              className="xl:h-[300px] h-[250px] w-full"
             >
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
@@ -141,7 +141,7 @@ export default function OverviewTab({ data, scopeType, scopeName }: OverviewTabP
       </div>
 
       {/* Charts Row 2 */}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="flex flex-col gap-4 md:grid md:grid-cols-2">
         {/* Funnel Chart */}
         <Card className="shadow">
           <CardHeader>
@@ -152,7 +152,7 @@ export default function OverviewTab({ data, scopeType, scopeName }: OverviewTabP
               config={{
                 count: { label: "Count", color: "hsl(var(--primary))" },
               }}
-              className="h-[300px]"
+              className="xl:h-[300px] h-[250px] w-full"
             >
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={funnelData} layout="vertical">
@@ -177,7 +177,7 @@ export default function OverviewTab({ data, scopeType, scopeName }: OverviewTabP
               config={{
                 conversionRate: { label: "Conversion %", color: "hsl(var(--accent))" },
               }}
-              className="h-[300px]"
+              className="xl:h-[300px] h-[250px] w-full"
             >
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.projectPerformance}>
@@ -244,7 +244,7 @@ export default function OverviewTab({ data, scopeType, scopeName }: OverviewTabP
           </Card>
 
           {/* Charts Row 3: Marketing Analytics */}
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="flex flex-col gap-4 md:grid md:grid-cols-2">
             {/* Channel Mix */}
             <Card className="shadow">
               <CardHeader>
@@ -256,7 +256,7 @@ export default function OverviewTab({ data, scopeType, scopeName }: OverviewTabP
                     spend: { label: "Spend ($)", color: "hsl(var(--chart-1))" },
                     conversions: { label: "Conversions", color: "hsl(var(--chart-2))" },
                   }}
-                  className="h-[300px]"
+                  className="xl:h-[300px] h-[250px] w-full"
                 >
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={channelMixData}>
@@ -283,7 +283,7 @@ export default function OverviewTab({ data, scopeType, scopeName }: OverviewTabP
                   config={{
                     value: { label: "Value", color: "hsl(var(--primary))" },
                   }}
-                  className="h-[300px]"
+                  className="xl:h-[300px] h-[250px] w-full"
                 >
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
@@ -310,7 +310,7 @@ export default function OverviewTab({ data, scopeType, scopeName }: OverviewTabP
           </div>
 
           {/* Top Campaigns & Landing Pages Tables */}
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="flex flex-col gap-4 md:grid md:grid-cols-2">
             {/* Top Campaigns */}
             <Card className="shadow">
               <CardHeader>

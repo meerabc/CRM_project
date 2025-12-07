@@ -217,7 +217,7 @@ export default function CapitolatoConfigurator({
 
         <div className="space-y-2">
           <Label>Capitolato Brochure (PDF)</Label>
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-col sm:flex-row">
             <Input
               placeholder="Upload file or paste URL"
               value={capitolato.brochureUrl || ""}
@@ -225,16 +225,16 @@ export default function CapitolatoConfigurator({
                 setCapitolato({ ...capitolato, brochureUrl: e.target.value })
               }
             />
-            <Button type="button" variant="outline" onClick={handleFileUpload}>
+            <Button type="button" variant="outline" onClick={handleFileUpload} className='self-end sm:self-auto'>
               <Upload className="h-4 w-4" />
             </Button>
           </div>
         </div>
 
         <div className="pt-4">
-          <div className="flex justify-between items-center mb-4">
+          <div className="flex flex-col-reverse sm:flex-row items-start gap-2 sm:gap-0 justify-between sm:items-center mb-4">
             <h3 className="font-semibold">Materials</h3>
-            <Button type="button" size="sm" onClick={addMaterial}>
+            <Button type="button" size="sm" onClick={addMaterial} className='self-end sm:self-auto'>
               <Plus className="h-4 w-4 mr-2" />
               Add Material
             </Button>
@@ -360,7 +360,7 @@ export default function CapitolatoConfigurator({
           </div>
         )}
 
-        <div className="flex justify-end gap-2 pt-4">
+        <div className="flex flex-col sm:flex-row sm:justify-end gap-2 pt-4">
           <Button
             type="button"
             variant="outline"

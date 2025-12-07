@@ -135,22 +135,22 @@ export default function Clients() {
     : clients.filter(c => c.projectId === projectFilter);
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Clients</h1>
           <p className="text-muted-foreground mt-1">Manage your client relationships</p>
         </div>
-        <Button className="bg-primary hover:bg-primary/90" onClick={() => setNewClientOpen(true)}>
+        <Button className="self-end sm:self-auto" onClick={() => setNewClientOpen(true)}>
           <Plus className="mr-2 h-4 w-4" />
           New Client
         </Button>
       </div>
 
       {/* Filters & View Toggle */}
-      <div className="flex flex-wrap gap-4 items-center justify-between">
-        <div className="flex gap-4 items-center">
+      <div className="flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
+        <div className="flex flex-1 gap-4 items-center">
           <Select value={projectFilter} onValueChange={setProjectFilter}>
-            <SelectTrigger className="w-[200px]">
+            <SelectTrigger className="w-[385px]">
               <SelectValue placeholder="Filter by project" />
             </SelectTrigger>
             <SelectContent>
@@ -165,12 +165,12 @@ export default function Clients() {
         </div>
 
         <Tabs value={viewMode} onValueChange={(v: any) => setViewMode(v)}>
-          <TabsList>
-            <TabsTrigger value="cards">
+          <TabsList className='w-full sm:w-auto'>
+            <TabsTrigger value="cards" className="gap-2 w-full sm:w-auto">
               <LayoutGrid className="h-4 w-4 mr-2" />
               Cards
             </TabsTrigger>
-            <TabsTrigger value="table">
+            <TabsTrigger value="table" className="gap-2 w-full sm:w-auto">
               <LayoutList className="h-4 w-4 mr-2" />
               Table
             </TabsTrigger>

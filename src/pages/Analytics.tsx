@@ -12,6 +12,13 @@ import AgentsTab from "@/modules/analytics/components/tabs/AgentsTab";
 import { analyticsService } from "@/modules/analytics/services/analyticsService";
 import { AnalyticsFilters as AnalyticsFiltersType, AnalyticsSummary } from "@/modules/analytics/types/analytics";
 import { Loader2 } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export default function Analytics() {
   const [activeTab, setActiveTab] = useState("overview");
@@ -75,7 +82,25 @@ export default function Analytics() {
         </div>
       ) : data ? (
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-6">
+          {/* Mobile Dropdown - visible on screens < 640px (sm) */}
+          <div className="block sm:hidden">
+            <Select value={activeTab} onValueChange={setActiveTab}>
+              <SelectTrigger className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="overview">Overview</SelectItem>
+                <SelectItem value="projects">Projects</SelectItem>
+                <SelectItem value="pipeline">Pipeline</SelectItem>
+                <SelectItem value="leads">Leads & Sources</SelectItem>
+                <SelectItem value="activities">Activities</SelectItem>
+                <SelectItem value="agents">Agents</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Desktop Tabs - visible on screens >= 640px (sm) */}
+          <TabsList className="hidden sm:grid w-full grid-cols-6">
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="projects">Projects</TabsTrigger>
             <TabsTrigger value="pipeline">Pipeline</TabsTrigger>

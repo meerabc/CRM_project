@@ -60,15 +60,17 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start justify-between">
+      <div className="flex flex-col gap-2 sm:flex-row justify-between">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Dashboard</h1>
           <p className="text-muted-foreground mt-1">Welcome back! Here's an overview of your business.</p>
         </div>
-        <Button variant="outline" size="sm" onClick={() => setRenderModalOpen(true)}>
-          <Sparkles className="h-4 w-4 mr-2" />
-          Request Render
-        </Button>
+        <div className="self-end sm:self-auto">
+          <Button variant="outline" size="sm" onClick={() => setRenderModalOpen(true)}>
+            <Sparkles className="h-4 w-4 mr-2" />
+            Request Render
+          </Button>
+        </div>
       </div>
 
       {/* KPI Cards */}

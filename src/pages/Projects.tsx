@@ -107,14 +107,14 @@ export default function Projects() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Projects</h1>
           <p className="text-muted-foreground mt-1">
             Manage your construction projects and track progress
           </p>
-        </div>
-        <Button onClick={handleNewProject} className="bg-primary hover:bg-primary/90">
+        </div>       
+        <Button onClick={handleNewProject} className="bg-primary hover:bg-primary/90 self-end sm:self-auto">
           <Plus className="mr-2 h-4 w-4" />
           New Project
         </Button>

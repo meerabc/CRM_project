@@ -129,11 +129,11 @@ export default function UnitsGridEditor({
 
   return (
     <Card className="p-6 space-y-4">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col gap-2 sm:gap-0 sm:flex-row sm:justify-between sm:items-center">
         <h3 className="text-lg font-semibold">Units Pricing & Metadata</h3>
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <label htmlFor="csv-upload">
-            <Button type="button" variant="outline" size="sm" asChild>
+            <Button type="button" variant="outline" size="sm" className="w-full sm:w-auto" asChild>
               <span className="cursor-pointer">
                 <Upload className="h-4 w-4 mr-2" />
                 Import CSV
