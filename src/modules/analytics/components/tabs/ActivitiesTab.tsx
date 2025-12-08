@@ -84,7 +84,7 @@ export default function ActivitiesTab({ data }: ActivitiesTabProps) {
           <CardTitle>Activities by Type</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {activityTypeData.map((activity) => (
               <div key={activity.type} className="flex items-center gap-3 p-4 rounded-lg bg-muted/50">
                 <div className="p-2 rounded-lg bg-primary/10">
@@ -101,7 +101,7 @@ export default function ActivitiesTab({ data }: ActivitiesTabProps) {
       </Card>
 
       {/* Charts */}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="flex flex-col gap-4 md:grid md:grid-cols-2">
         {/* Activity Trend */}
         <Card className="shadow">
           <CardHeader>
@@ -115,7 +115,7 @@ export default function ActivitiesTab({ data }: ActivitiesTabProps) {
                 visits: { label: "Visits", color: "hsl(var(--chart-3))" },
                 tasks: { label: "Tasks", color: "hsl(var(--chart-4))" },
               }}
-              className="h-[300px]"
+              className="xl:h-[300px] h-[250px] w-full"
             >
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.activityTrends.slice(-14)}>
@@ -148,7 +148,7 @@ export default function ActivitiesTab({ data }: ActivitiesTabProps) {
               config={{
                 activities: { label: "Activities", color: "hsl(var(--primary))" },
               }}
-              className="h-[300px]"
+              className="xl:h-[300px] h-[250px] w-full"
             >
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={userActivity}>

@@ -132,7 +132,7 @@ export default function ProjectDetailPage() {
       />
 
       {/* Header */}
-      <div className="flex items-start justify-between">
+      <div className="flex flex-col gap-3 sm:gap-2 sm:flex-row sm:justify-between sm:items-center">
         <div>
           <h1 className="text-3xl font-bold text-foreground">{project.name}</h1>
           <div className="mt-2">
@@ -141,7 +141,7 @@ export default function ProjectDetailPage() {
             </Badge>
           </div>
         </div>
-        <Button onClick={() => setRenderModalOpen(true)}>
+        <Button className='self-end sm:self-auto' onClick={() => setRenderModalOpen(true)}>
           <Sparkles className="h-4 w-4 mr-2" />
           Request Render
         </Button>

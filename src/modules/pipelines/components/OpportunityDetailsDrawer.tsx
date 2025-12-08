@@ -60,6 +60,7 @@ export function OpportunityDetailsDrawer({
   const [activities, setActivities] = useState<ActivityLog[]>([]);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [activeTab, setActiveTab] = useState("details");
   const [newNote, setNewNote] = useState("");
   const [editMode, setEditMode] = useState(false);
 
@@ -182,8 +183,23 @@ export function OpportunityDetailsDrawer({
           <SheetTitle className="text-2xl font-display">{opportunity.name}</SheetTitle>
         </SheetHeader>
 
-        <Tabs defaultValue="details" className="mt-6">
-          <TabsList className="grid w-full grid-cols-3">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-6">
+          {/* Mobile Dropdown - visible on screens < 640px (sm) */}
+          <div className="block sm:hidden">
+            <Select value={activeTab} onValueChange={setActiveTab}>
+              <SelectTrigger className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="details">Details</SelectItem>
+                <SelectItem value="activity">Activity</SelectItem>
+                <SelectItem value="actions">Actions</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+              
+          {/* Desktop Tabs - visible on screens >= 640px (sm) */}
+          <TabsList className="hidden sm:grid w-full grid-cols-3">
             <TabsTrigger value="details">Details</TabsTrigger>
             <TabsTrigger value="activity">Activity</TabsTrigger>
             <TabsTrigger value="actions">Actions</TabsTrigger>
@@ -216,8 +232,8 @@ export function OpportunityDetailsDrawer({
           </div>
 
           {/* Amount and Stage */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
+          <div className="grid grid-col-1 sm:grid-cols-2 gap-4">
+            <div className="flex flex-col gap-2">
               <Label>Amount</Label>
               {editMode ? (
                 <Input
@@ -238,7 +254,7 @@ export function OpportunityDetailsDrawer({
               )}
             </div>
 
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               <Label>Stage</Label>
               {editMode ? (
                 <Select
@@ -263,13 +279,13 @@ export function OpportunityDetailsDrawer({
                   </SelectContent>
                 </Select>
               ) : (
-                <Badge className="text-sm">{opportunity.stage}</Badge>
+                <Badge className="text-sm w-fit">{opportunity.stage}</Badge>
               )}
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-4">
-            <div className="space-y-2">
+          <div className="grid grid-col-1 sm:grid-cols-3 gap-4">
+            <div className="flex flex-col gap-2">
               <Label>Probability</Label>
               {editMode ? (
                 <Input
@@ -291,7 +307,7 @@ export function OpportunityDetailsDrawer({
               )}
             </div>
 
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               <Label>Priority</Label>
               {editMode ? (
                 <Select
@@ -314,6 +330,7 @@ export function OpportunityDetailsDrawer({
                 </Select>
               ) : (
                 <Badge
+                  className='w-fit'
                   variant={
                     opportunity.priority === "High"
                       ? "destructive"
@@ -327,7 +344,7 @@ export function OpportunityDetailsDrawer({
               )}
             </div>
 
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               <Label>Expected Close</Label>
               {editMode ? (
                 <Input

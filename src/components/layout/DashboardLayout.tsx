@@ -139,12 +139,12 @@ export default function DashboardLayout() {
   return (
     <div className="min-h-screen flex w-full bg-background">
       {/* Sidebar for desktop */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-sidebar">
-        <div className="flex items-center justify-center h-16 px-6 border-b border-sidebar-border">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-sidebar overflow-hidden">
+        <div className="flex items-center justify-center h-16 px-6 border-b border-sidebar-border flex-shrink-0">
           <Building2 className="h-8 w-8 text-sidebar-primary" />
           <span className="ml-2 text-xl font-semibold text-sidebar-foreground">RE CRM</span>
         </div>
-        <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+        <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto min-h-0">
           {filteredNavigation.map((section) => (
             <Collapsible
               key={section.name}
@@ -208,7 +208,7 @@ export default function DashboardLayout() {
             })}
           </div>
         </nav>
-        <div className="p-4 border-t border-sidebar-border space-y-3">
+        <div className="p-4 border-t border-sidebar-border space-y-3 flex-shrink-0">
           {demoRole && (
             <Button
               variant="outline"
@@ -242,8 +242,8 @@ export default function DashboardLayout() {
             className="fixed inset-0 bg-black/50 z-40 lg:hidden"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="fixed inset-y-0 left-0 w-64 bg-sidebar z-50 lg:hidden">
-            <div className="flex items-center justify-between h-16 px-6 border-b border-sidebar-border">
+          <aside className="fixed inset-y-0 left-0 w-64 bg-sidebar z-50 lg:hidden flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between h-16 px-6 border-b border-sidebar-border flex-shrink-0">
               <div className="flex items-center">
                 <Building2 className="h-8 w-8 text-sidebar-primary" />
                 <span className="ml-2 text-xl font-semibold text-sidebar-foreground">RE CRM</span>
@@ -257,7 +257,7 @@ export default function DashboardLayout() {
                 <X className="h-6 w-6" />
               </Button>
             </div>
-            <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+            <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto min-h-0">
               {filteredNavigation.map((section) => (
                 <Collapsible
                   key={section.name}
@@ -323,7 +323,7 @@ export default function DashboardLayout() {
                 })}
               </div>
             </nav>
-            <div className="p-4 border-t border-sidebar-border space-y-3">
+            <div className="p-4 border-t border-sidebar-border space-y-3 flex-shrink-0">
               {demoRole && (
                 <Button
                   variant="outline"
@@ -343,30 +343,30 @@ export default function DashboardLayout() {
       )}
 
       {/* Main content area */}
-      <div className="flex-1 lg:pl-64">
+      <div className="flex-1 lg:pl-64 min-w-0 overflow-hidden">
         {/* Top navigation */}
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-card px-4 shadow-sm lg:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-card px-4 shadow-sm lg:px-6 min-w-0">
           <Button
             variant="ghost"
             size="icon"
-            className="lg:hidden"
+            className="lg:hidden shrink-0"
             onClick={() => setSidebarOpen(true)}
           >
             <Menu className="h-6 w-6" />
           </Button>
           
-          <div className="flex-1 flex items-center gap-4">
-            <div className="relative flex-1 max-w-md">
+          <div className="flex-1 flex items-center gap-4 min-w-0">
+            <div className="relative flex-1 max-w-md min-w-0">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 type="search"
                 placeholder="Search..."
-                className="pl-9"
+                className="pl-9 w-full"
               />
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="relative">
@@ -419,8 +419,10 @@ export default function DashboardLayout() {
         </header>
 
         {/* Page content */}
-        <main className="flex-1 p-4 lg:p-6">
-          <Outlet />
+        <main className="flex-1 p-4 lg:p-6 min-w-0 overflow-x-hidden">
+          <div className="w-full max-w-full min-w-0 break-words">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

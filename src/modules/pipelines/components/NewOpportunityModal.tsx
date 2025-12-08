@@ -38,6 +38,7 @@ export function NewOpportunityModal({
   const [units, setUnits] = useState<UnitItem[]>([]);
   const [loadingProjects, setLoadingProjects] = useState(false);
   const [loadingUnits, setLoadingUnits] = useState(false);
+  const [activeTab, setActiveTab] = useState("contact");
   const [formData, setFormData] = useState({
     // Contact Details
     contactName: "",
@@ -219,8 +220,24 @@ export function NewOpportunityModal({
         </DialogHeader>
 
         <form onSubmit={handleSubmit}>
-          <Tabs defaultValue="contact" className="w-full">
-            <TabsList className="grid w-full grid-cols-4">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            {/* Mobile Dropdown - visible on screens < 640px (sm) */}
+            <div className="block sm:hidden">
+              <Select value={activeTab} onValueChange={setActiveTab}>
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="contact">Contact</SelectItem>
+                  <SelectItem value="opportunity">Opportunity</SelectItem>
+                  <SelectItem value="context">Context</SelectItem>
+                  <SelectItem value="attachments">Attachments</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* Desktop Tabs - visible on screens >= 640px (sm) */}
+            <TabsList className="hidden sm:grid w-full grid-cols-4">
               <TabsTrigger value="contact">Contact</TabsTrigger>
               <TabsTrigger value="opportunity">Opportunity</TabsTrigger>
               <TabsTrigger value="context">Context</TabsTrigger>
@@ -228,7 +245,7 @@ export function NewOpportunityModal({
             </TabsList>
 
             <TabsContent value="contact" className="space-y-4 mt-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-col-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="contactName">Contact Name</Label>
                   <Input
@@ -254,7 +271,7 @@ export function NewOpportunityModal({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-col-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="contactEmail">Email</Label>
                   <Input
@@ -339,7 +356,7 @@ export function NewOpportunityModal({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-col-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="pipeline">Pipeline</Label>
                   <Select
@@ -380,7 +397,7 @@ export function NewOpportunityModal({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-col-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="status">Status</Label>
                   <Select
@@ -434,7 +451,7 @@ export function NewOpportunityModal({
                 </Select>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-col-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="probability">Probability (%)</Label>
                   <Input
@@ -597,7 +614,7 @@ export function NewOpportunityModal({
             </TabsContent>
           </Tabs>
 
-          <div className="flex justify-end gap-3 mt-6 pt-6 border-t">
+          <div className="flex flex-col sm:flex-row sm:justify-end gap-3 mt-6 pt-6 border-t">
             <Button
               type="button"
               variant="outline"

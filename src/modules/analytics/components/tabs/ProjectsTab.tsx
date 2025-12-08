@@ -75,18 +75,18 @@ export default function ProjectsTab({ data }: ProjectsTabProps) {
       </Card>
 
       {/* Charts */}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="flex flex-col gap-4 md:grid md:grid-cols-2">
         {/* Conversion Rate Chart */}
-        <Card className="shadow">
+        <Card className="shadow min-w-0">
           <CardHeader>
             <CardTitle>Conversion Rate by Project</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className='min-w-0'>
             <ChartContainer
               config={{
                 conversion: { label: "Conversion %", color: "hsl(var(--primary))" },
               }}
-              className="h-[300px]"
+              className="xl:h-[300px] h-[250px] w-full"
             >
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={conversionData}>
@@ -112,7 +112,7 @@ export default function ProjectsTab({ data }: ProjectsTabProps) {
                 sold: { label: "Sold", color: "hsl(var(--chart-2))" },
                 available: { label: "Available", color: "hsl(var(--chart-3))" },
               }}
-              className="h-[300px]"
+              className="xl:h-[300px] h-[250px] w-full"
             >
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={unitsData}>

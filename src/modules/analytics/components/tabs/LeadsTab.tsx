@@ -79,7 +79,7 @@ export default function LeadsTab({ data }: LeadsTabProps) {
       </Card>
 
       {/* Charts */}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="flex flex-col gap-4 md:grid md:grid-cols-2">
         {/* Lead Distribution Pie */}
         <Card className="shadow">
           <CardHeader>
@@ -90,7 +90,7 @@ export default function LeadsTab({ data }: LeadsTabProps) {
               config={{
                 value: { label: "Leads", color: "hsl(var(--primary))" },
               }}
-              className="h-[300px]"
+              className="xl:h-[300px] h-[250px] w-full"
             >
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
@@ -125,7 +125,7 @@ export default function LeadsTab({ data }: LeadsTabProps) {
               config={{
                 conversion: { label: "Conversion %", color: "hsl(var(--accent))" },
               }}
-              className="h-[300px]"
+              className="xl:h-[300px] h-[250px] w-full"
             >
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={leadSourceData}>
@@ -146,7 +146,7 @@ export default function LeadsTab({ data }: LeadsTabProps) {
         <>
           <Card className="shadow">
             <CardHeader>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col gap-3 sm:flex-row sm:gap-0 sm:items-center sm:justify-between">
                 <CardTitle>Granular Lead Source Analysis (UTM)</CardTitle>
                 <div className="flex gap-2">
                   <Button
@@ -210,7 +210,7 @@ export default function LeadsTab({ data }: LeadsTabProps) {
                     duration: { label: "Session Duration (min)", color: "hsl(var(--chart-1))" },
                     conversion: { label: "Conversion Rate (%)", color: "hsl(var(--chart-2))" },
                   }}
-                  className="h-[400px]"
+                  className="xl:h-[300px] h-[250px] w-full"
                 >
                   <ResponsiveContainer width="100%" height="100%">
                     <ScatterChart>

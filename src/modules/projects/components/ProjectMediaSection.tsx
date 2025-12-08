@@ -142,7 +142,7 @@ export default function ProjectMediaSection({ projectId, media }: ProjectMediaSe
                       
                       return (
                         <div key={item.id} className="space-y-3">
-                          <div className="flex items-center justify-between">
+                          <div className="flex flex-col gap-2 sm:gap-0 sm:flex-row sm:items-center sm:justify-between">
                             <div>
                               <h4 className="font-medium text-foreground">{item.title}</h4>
                               <p className="text-xs text-muted-foreground">{item.description}</p>
@@ -151,7 +151,7 @@ export default function ProjectMediaSection({ projectId, media }: ProjectMediaSe
                               href={item.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-foreground bg-secondary/10 border border-border rounded-lg hover:bg-secondary/20 transition-colors"
+                              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-foreground bg-secondary/10 border border-border rounded-lg hover:bg-secondary/20 transition-colors self-end sm:self-auto"
                             >
                               Open Fullscreen
                               <ExternalLink className="h-4 w-4" />

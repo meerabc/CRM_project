@@ -76,7 +76,7 @@ export default function AgentsTab({ data }: AgentsTabProps) {
       </Card>
 
       {/* Charts */}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="flex flex-col gap-4 md:grid md:grid-cols-2">
         {/* Leaderboard */}
         <Card className="shadow">
           <CardHeader>
@@ -87,7 +87,7 @@ export default function AgentsTab({ data }: AgentsTabProps) {
               config={{
                 totalValue: { label: "Total Value ($M)", color: "hsl(var(--primary))" },
               }}
-              className="h-[300px]"
+              className="xl:h-[300px] h-[250px] w-full"
             >
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={leaderboardData} layout="horizontal">
@@ -115,7 +115,7 @@ export default function AgentsTab({ data }: AgentsTabProps) {
               config={{
                 deals: { label: "Deals", color: "hsl(var(--primary))" },
               }}
-              className="h-[300px]"
+              className="xl:h-[300px] h-[250px] w-full"
             >
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
