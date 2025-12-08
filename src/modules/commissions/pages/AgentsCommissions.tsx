@@ -64,8 +64,8 @@ export default function AgentsCommissions() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-4">
+      <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
+        <div className="flex gap-0 sm:gap-4">
           <Button variant="ghost" size="icon" onClick={() => navigate('/commissions')}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
@@ -74,7 +74,7 @@ export default function AgentsCommissions() {
             <p className="text-muted-foreground">Individual agent performance and payouts</p>
           </div>
         </div>
-        <Button onClick={exportCSV} variant="outline">
+        <Button onClick={exportCSV} className='self-end sm:self-auto' variant="outline">
           <Download className="h-4 w-4 mr-2" />
           Export CSV
         </Button>

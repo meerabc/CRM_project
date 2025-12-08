@@ -35,7 +35,7 @@ export default function PipelineTab({ data }: PipelineTabProps) {
         value: stats.count,
       }));
 
-  return (
+  return (       
     <div className="space-y-6">
       {/* Funnel Visualization */}
       <Card className="shadow">
@@ -48,7 +48,7 @@ export default function PipelineTab({ data }: PipelineTabProps) {
               count: { label: "Opportunities", color: "hsl(var(--primary))" },
               value: { label: "Value ($K)", color: "hsl(var(--accent))" },
             }}
-            className="h-[400px]"
+            className="xl:h-[300px] h-[250px] w-full"
           >
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.pipelineFunnel} layout="vertical">
@@ -114,7 +114,7 @@ export default function PipelineTab({ data }: PipelineTabProps) {
       {/* Stage Details Section */}
       <Card className="shadow">
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:gap-0 sm:items-center sm:justify-between">
             <CardTitle>Stage Details</CardTitle>
             <div className="flex gap-2">
               <Button
@@ -139,7 +139,7 @@ export default function PipelineTab({ data }: PipelineTabProps) {
             config={{
               value: { label: "Count", color: "hsl(var(--primary))" },
             }}
-            className="h-[300px]"
+            className="xl:h-[300px] h-[250px] w-full"
           >
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>

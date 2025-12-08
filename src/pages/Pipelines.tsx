@@ -135,7 +135,7 @@ export default function Pipelines() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
         <div>
           <h1 className="text-3xl font-bold font-display text-foreground">
             Sales Pipelines
@@ -144,13 +144,13 @@ export default function Pipelines() {
             Track and manage your sales opportunities
           </p>
         </div>
-        <Button onClick={() => setNewOpportunityModalOpen(true)}>
+        <Button onClick={() => setNewOpportunityModalOpen(true)} className="self-end sm:self-auto">
           <Plus className="mr-2 h-4 w-4" />
           New Opportunity
         </Button>
       </div>
 
-      <div className="flex gap-4 items-center justify-between">
+      <div className="flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
@@ -161,12 +161,12 @@ export default function Pipelines() {
           />
         </div>
         <Tabs value={viewMode} onValueChange={(v) => setViewMode(v as "kanban" | "table")}>
-          <TabsList>
-            <TabsTrigger value="kanban" className="gap-2">
+          <TabsList className='w-full sm:w-auto'>
+            <TabsTrigger value="kanban" className="gap-2 w-full sm:w-auto">
               <LayoutGrid className="h-4 w-4" />
               Kanban
             </TabsTrigger>
-            <TabsTrigger value="table" className="gap-2">
+            <TabsTrigger value="table" className="gap-2 w-full sm:w-auto">
               <Table2 className="h-4 w-4" />
               Table
             </TabsTrigger>

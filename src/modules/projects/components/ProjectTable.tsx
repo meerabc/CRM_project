@@ -18,7 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { Eye, Pencil, Trash2, Search, ExternalLink } from "lucide-react";
+import { Eye, Pencil, Trash2, Search, ExternalLink, MoreHorizontal } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import {
   AlertDialog,
@@ -30,6 +30,13 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface ProjectTableProps {
   projects: Project[];
@@ -88,20 +95,43 @@ export default function ProjectTable({
     });
   };
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
-  };
-
   const confirmDelete = () => {
     if (deleteId) {
       onDelete(deleteId);
       setDeleteId(null);
     }
   };
+
+  const renderMobileActions = (project: Project) => (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon">
+            <MoreHorizontal className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className='md:hidden'>
+          <DropdownMenuItem onClick={() => onView(project)}>
+            <Eye className="h-4 w-4 mr-2" />
+            Quick View
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => navigate(`/projects/${project.id}/details`)}>
+            <ExternalLink className="h-4 w-4 mr-2" />
+            Full Details
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => navigate(`/projects/${project.id}/edit`)}>
+            <Pencil className="h-4 w-4 mr-2" />
+            Edit
+          </DropdownMenuItem>
+          <DropdownMenuItem 
+            onClick={() => setDeleteId(project.id)}
+            className="text-destructive focus:text-destructive"
+          >
+            <Trash2 className="h-4 w-4 mr-2" />
+            Delete
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+  );
 
   return (
     <div className="space-y-4">
@@ -144,90 +174,142 @@ export default function ProjectTable({
         </Select>
       </div>
 
-      {/* Table */}
-      <div className="rounded-lg border shadow">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Project Name</TableHead>
-              <TableHead>Location</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead title="Total residential units in the project">Total Units</TableHead>
-              <TableHead title="Units marked as sold">Sold Units</TableHead>
-              <TableHead title="Total minus sold">Remaining Units</TableHead>
-              <TableHead>Manager</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {projects.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={8} className="text-center py-8 text-muted-foreground">
-                  No projects found. Try adjusting your filters.
-                </TableCell>
-              </TableRow>
-            ) : (
-              projects.map((project) => {
-                const totalUnits = project.totalUnits ?? project.units ?? 0;
-                const soldUnits = project.soldUnits ?? 0;
-                const remainingUnits = Math.max(totalUnits - soldUnits, 0);
-                
-                return (
-                  <TableRow key={project.id} className="hover:bg-muted/50">
-                    <TableCell className="font-medium">{project.name}</TableCell>
-                    <TableCell className="text-muted-foreground">{project.location}</TableCell>
-                    <TableCell>
-                      <Badge variant={statusConfig[project.status].variant}>
+      {projects.length === 0 ? (
+        <div className="rounded-lg border bg-card p-8 text-center text-muted-foreground">
+          No projects found. Try adjusting your filters.
+        </div>
+      ) : (
+        <>
+          {/* Mobile Card View - visible on screens < 768px */}
+          <div className="block md:hidden space-y-3">
+            {projects.map((project) => {
+              const totalUnits = project.totalUnits ?? project.units ?? 0;
+              const soldUnits = project.soldUnits ?? 0;
+              const remainingUnits = Math.max(totalUnits - soldUnits, 0);
+
+              return (
+                <Card key={project.id} className="overflow-hidden">
+                  <CardContent className="p-4">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex-1 min-w-0">
+                        <div className="font-semibold text-base truncate">
+                          {project.name}
+                        </div>
+                        <div className="text-sm text-muted-foreground truncate mt-1">
+                          {project.location}
+                        </div>
+                      </div>
+                      {renderMobileActions(project)}
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap gap-2 items-center">
+                      <Badge variant={statusConfig[project.status].variant} className="text-xs">
                         {statusConfig[project.status].label}
                       </Badge>
-                    </TableCell>
-                    <TableCell>{totalUnits > 0 ? totalUnits : "—"}</TableCell>
-                    <TableCell>{soldUnits > 0 ? soldUnits : "—"}</TableCell>
-                    <TableCell>{totalUnits > 0 ? remainingUnits : "—"}</TableCell>
-                    <TableCell>{project.manager}</TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex justify-end gap-2">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => onView(project)}
-                          title="Quick view"
-                        >
-                          <Eye className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => navigate(`/projects/${project.id}/details`)}
-                          title="View full details"
-                        >
-                          <ExternalLink className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => navigate(`/projects/${project.id}/edit`)}
-                          title="Edit project"
-                        >
-                          <Pencil className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => setDeleteId(project.id)}
-                          title="Delete project"
-                        >
-                          <Trash2 className="h-4 w-4 text-destructive" />
-                        </Button>
+                    </div>
+
+                    <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                      <div>
+                        <span className="text-muted-foreground">Total Units:</span>
+                        <div className="font-medium">{totalUnits > 0 ? totalUnits : "—"}</div>
                       </div>
-                    </TableCell>
-                  </TableRow>
-                );
-              })
-            )}
-          </TableBody>
-        </Table>
-      </div>
+                      <div>
+                        <span className="text-muted-foreground">Sold:</span>
+                        <div className="font-medium">{soldUnits > 0 ? soldUnits : "—"}</div>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground">Remaining:</span>
+                        <div className="font-medium">{totalUnits > 0 ? remainingUnits : "—"}</div>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground">Manager:</span>
+                        <div className="font-medium truncate">{project.manager}</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          {/* Desktop Table View - visible on screens >= 768px */}
+          <div className="rounded-lg border shadow">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Project Name</TableHead>
+                  <TableHead>Location</TableHead>
+                  <TableHead >Status</TableHead>
+                  <TableHead title="Total residential units in the project">Total Units</TableHead>
+                  <TableHead title="Units marked as sold">Sold Units</TableHead>
+                  <TableHead title="Total minus sold">Remaining Units</TableHead>
+                  <TableHead>Manager</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {projects.map((project) => {
+                  const totalUnits = project.totalUnits ?? project.units ?? 0;
+                  const soldUnits = project.soldUnits ?? 0;
+                  const remainingUnits = Math.max(totalUnits - soldUnits, 0);
+                  
+                  return (
+                    <TableRow key={project.id} className="hover:bg-muted/50">
+                      <TableCell className="font-medium">{project.name}</TableCell>
+                      <TableCell className="text-muted-foreground">{project.location}</TableCell>
+                      <TableCell>
+                        <Badge variant={statusConfig[project.status].variant}>
+                          {statusConfig[project.status].label}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>{totalUnits > 0 ? totalUnits : "—"}</TableCell>
+                      <TableCell>{soldUnits > 0 ? soldUnits : "—"}</TableCell>
+                      <TableCell>{totalUnits > 0 ? remainingUnits : "—"}</TableCell>
+                      <TableCell>{project.manager}</TableCell>
+                      <TableCell className="text-right">
+                        <div className="flex justify-end gap-2">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => onView(project)}
+                            title="Quick view"
+                          >
+                            <Eye className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => navigate(`/projects/${project.id}/details`)}
+                            title="View full details"
+                          >
+                            <ExternalLink className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => navigate(`/projects/${project.id}/edit`)}
+                            title="Edit project"
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => setDeleteId(project.id)}
+                            title="Delete project"
+                          >
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </div>
+        </>
+      )}
 
       {/* Delete Confirmation Dialog */}
       <AlertDialog open={deleteId !== null} onOpenChange={() => setDeleteId(null)}>

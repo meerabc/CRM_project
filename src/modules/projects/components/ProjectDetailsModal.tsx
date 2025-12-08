@@ -62,14 +62,14 @@ export default function ProjectDetailsModal({
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <div className="flex items-start justify-between">
-            <div className="flex-1">
+          <div className="flex flex-col items-start justify-start sm:flex-row gap-2 sm:gap-0 sm:justify-between">
+            <div className='text-left'>
               <DialogTitle className="text-2xl">{project.name}</DialogTitle>
               <DialogDescription className="mt-2">
                 Complete project details and information
               </DialogDescription>
             </div>
-            <Badge variant={statusConfig[project.status].variant} className="ml-4">
+            <Badge variant={statusConfig[project.status].variant} className="sm:ml-4 self-end sm:self-auto">
               {statusConfig[project.status].label}
             </Badge>
           </div>
@@ -200,7 +200,7 @@ export default function ProjectDetailsModal({
           </div>
         </div>
 
-        <div className="flex justify-end gap-3 mt-6">
+        <div className="flex flex-col sm:flex-row sm:justify-end gap-3 mt-6">
           <Button variant="outline" onClick={onClose}>
             Close
           </Button>

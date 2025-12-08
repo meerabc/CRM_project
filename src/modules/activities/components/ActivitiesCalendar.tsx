@@ -6,6 +6,13 @@ import { ChevronLeft, ChevronRight, Calendar as CalendarIcon } from "lucide-reac
 import { Activity } from "@/types/activity";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, addMonths, subMonths, parseISO, startOfWeek, endOfWeek, startOfDay, endOfDay, addDays, addWeeks, subWeeks, subDays, eachHourOfInterval, setHours, setMinutes } from "date-fns";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type CalendarView = "day" | "week" | "month";
 
@@ -226,30 +233,47 @@ export function ActivitiesCalendar({
 
   return (
     <Card className="p-6">
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row gap-2 items-center justify-between mb-6">
         <h2 className="text-xl font-semibold">
           {view === "day" && format(currentDate, "MMMM d, yyyy")}
           {view === "week" && `${format(startOfWeek(currentDate, { weekStartsOn: 1 }), "MMM d")} - ${format(endOfWeek(currentDate, { weekStartsOn: 1 }), "MMM d, yyyy")}`}
           {view === "month" && format(currentDate, "MMMM yyyy")}
         </h2>
-        <div className="flex gap-2 items-center">
+        <div className="flex flex-col sm:flex-row gap-2 items-center">
           <Tabs value={view} onValueChange={(v) => setView(v as CalendarView)}>
-            <TabsList>
+            {/* Mobile Dropdown - visible on screens < 640px (sm) */}
+            <div className="block sm:hidden">
+              <Select value={view} onValueChange={(v) => setView(v as CalendarView)}>
+                <SelectTrigger className="w-[150px]">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="day">Day</SelectItem>
+                  <SelectItem value="week">Week</SelectItem>
+                  <SelectItem value="month">Month</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* Desktop Tabs - visible on screens >= 640px (sm) */}
+            <TabsList className='hidden sm:grid w-full grid-cols-3'>
               <TabsTrigger value="day">Day</TabsTrigger>
               <TabsTrigger value="week">Week</TabsTrigger>
               <TabsTrigger value="month">Month</TabsTrigger>
             </TabsList>
           </Tabs>
-          <Button variant="outline" size="sm" onClick={goToToday}>
-            <CalendarIcon className="h-4 w-4 mr-2" />
-            Today
-          </Button>
-          <Button variant="outline" size="icon" onClick={goToPrevious}>
-            <ChevronLeft className="h-4 w-4" />
-          </Button>
-          <Button variant="outline" size="icon" onClick={goToNext}>
-            <ChevronRight className="h-4 w-4" />
-          </Button>
+          <div className='flex gap-2'>
+            <Button variant="outline" size="sm" onClick={goToToday}>
+              <CalendarIcon className="h-4 w-4 mr-2" />
+              Today
+            </Button>
+            <Button variant="outline" size="icon" onClick={goToPrevious}>
+              <ChevronLeft className="h-4 w-4" />
+            </Button>
+            <Button variant="outline" size="icon" onClick={goToNext}>
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
       </div>
 

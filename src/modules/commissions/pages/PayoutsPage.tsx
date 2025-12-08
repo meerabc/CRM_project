@@ -109,8 +109,8 @@ export default function PayoutsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-4">
+      <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
+        <div className="flex gap-0 sm:gap-4">
           <Button variant="ghost" size="icon" onClick={() => navigate('/commissions')}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
@@ -119,20 +119,20 @@ export default function PayoutsPage() {
             <p className="text-muted-foreground">Manage and process commission payments</p>
           </div>
         </div>
-        <Button onClick={exportCSV} variant="outline">
+        <Button onClick={exportCSV} className='self-end sm:self-auto' variant="outline">
           <Download className="h-4 w-4 mr-2" />
           Export CSV
         </Button>
       </div>
 
       <Card className="p-4">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="flex items-center gap-2 flex-1">
-            <Search className="h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Search by agent, project, unit..." value={search} onChange={(e) => setSearch(e.target.value)} />
+            <Search className="h-4 w-4 text-muted-foreground " />
+            <Input className='placeholder:text-sm' placeholder="Search by agent, project, unit..." value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-[180px] self-end sm:self-auto">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

@@ -198,7 +198,7 @@ export default function ProjectWizardPage() {
   const progressPercentage = (currentStep / STEPS.length) * 100;
 
   return (
-    <div className="min-h-screen bg-background p-8">
+    <div className="min-h-screen bg-background sm:p-8 space-y-6">
       <div className="max-w-5xl mx-auto space-y-6">
         <BreadcrumbNav
           items={[

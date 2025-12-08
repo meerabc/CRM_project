@@ -59,7 +59,7 @@ export default function RolesAccessTab({
       {/* Preset Buttons */}
       <div className="space-y-2">
         <Label>Quick Presets</Label>
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <Button
             variant="outline"
             size="sm"

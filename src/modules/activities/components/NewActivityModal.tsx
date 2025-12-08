@@ -254,6 +254,7 @@ export function NewActivityModal({
             <Label htmlFor="title">Title</Label>
             <Input
               id="title"
+              className="placeholder:text-sm"
               placeholder="Brief description of activity"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -314,6 +315,7 @@ export function NewActivityModal({
                 <Label htmlFor="unit">Unit (optional)</Label>
                 <Input
                   id="unit"
+                  className="placeholder:text-sm"
                   placeholder="Unit code"
                   value={unitId}
                   onChange={(e) => setUnitId(e.target.value)}
@@ -324,10 +326,10 @@ export function NewActivityModal({
 
           {/* Visit-specific fields */}
           {type === "VISIT" && (
-            <div className="space-y-4 p-4 bg-muted/30 rounded-lg">
+            <div className="flex flex-col gap-4 p-4 bg-muted/30 rounded-lg">
               <h5 className="font-medium text-sm">Visit Details</h5>
               
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="start-date">Start Date *</Label>
                   <Input
@@ -348,7 +350,7 @@ export function NewActivityModal({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="end-date">End Date *</Label>
                   <Input
@@ -369,31 +371,35 @@ export function NewActivityModal({
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="location">Location</Label>
-                <Input
-                  id="location"
-                  placeholder="Meeting location or address"
-                  value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                />
-              </div>
+              <div className="grid grid-cols-1 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="location">Location</Label>
+                  <Input
+                    id="location"
+                    className="placeholder:text-sm"
+                    placeholder="Meeting location or address"
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                  />
+                </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="guests">Guests (comma-separated emails)</Label>
-                <Input
-                  id="guests"
-                  placeholder="client@email.com, agent@email.com"
-                  value={guests}
-                  onChange={(e) => setGuests(e.target.value)}
-                />
+                <div className="space-y-2">
+                  <Label htmlFor="guests">Guests (comma-separated emails)</Label>
+                  <Input
+                    id="guests"
+                    className="placeholder:text-[11px] sm:placeholder:text-sm"
+                    placeholder="client@email.com, agent@email.com"
+                    value={guests}
+                    onChange={(e) => setGuests(e.target.value)}
+                  />
+                </div>
               </div>
             </div>
           )}
 
           {/* Standard date/time (for non-visit) */}
           {type !== "VISIT" && (
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-col-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="due-date">Due Date *</Label>
                 <Input
@@ -437,6 +443,7 @@ export function NewActivityModal({
             <Label htmlFor="notes">Notes</Label>
             <Textarea
               id="notes"
+              className="placeholder:text-sm"
               placeholder="Add any additional notes..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
@@ -493,7 +500,7 @@ export function NewActivityModal({
           </div>
         </div>
 
-        <DialogFooter>
+        <DialogFooter className="flex gap-2 sm:gap-0">
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>

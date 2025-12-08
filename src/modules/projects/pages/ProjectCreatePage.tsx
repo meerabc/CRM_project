@@ -137,7 +137,7 @@ export default function ProjectCreatePage() {
   };
 
   return (
-    <div className="min-h-screen bg-background p-8 space-y-6">
+    <div className="min-h-screen bg-background sm:p-8 space-y-6">
       <BreadcrumbNav
         items={[
           { label: "Projects", href: "/projects" },
@@ -145,14 +145,14 @@ export default function ProjectCreatePage() {
         ]}
       />
 
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center">
         <div>
           <h1 className="text-3xl font-bold">Create New Project</h1>
           <p className="text-muted-foreground mt-1">
             Add a new real estate project with units and configurations
           </p>
         </div>
-        <Button variant="outline" onClick={() => navigate("/projects")}>
+        <Button className="self-end sm:self-auto" variant="outline" onClick={() => navigate("/projects")}>
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back to Projects
         </Button>
@@ -348,12 +348,12 @@ export default function ProjectCreatePage() {
                     {/* Project Gallery */}
                     <div className="space-y-2">
                       <Label>Project Gallery</Label>
-                      <div className="flex gap-2">
+                      <div className="flex flex-col sm:flex-row gap-2">
                         <Input
                           placeholder="Upload images (JPG, PNG, WebP - max 5MB)"
                           disabled
                         />
-                        <Button type="button" onClick={handleGalleryUpload}>
+                        <Button type="button" className='self-end sm:self-auto' onClick={handleGalleryUpload}>
                           <Upload className="h-4 w-4" />
                         </Button>
                       </div>
@@ -371,13 +371,13 @@ export default function ProjectCreatePage() {
                     {/* Project Brochure */}
                     <div className="space-y-2">
                       <Label>Project Brochure (PDF)</Label>
-                      <div className="flex gap-2">
+                      <div className="flex flex-col sm:flex-row gap-2">
                         <Input
                           placeholder={projectBrochure || "Upload PDF (max 20MB)"}
                           value={projectBrochure}
                           onChange={(e) => setProjectBrochure(e.target.value)}
                         />
-                        <Button type="button" onClick={handleBrochureUpload}>
+                        <Button type="button" className='self-end sm:self-auto' onClick={handleBrochureUpload}>
                           <FileText className="h-4 w-4" />
                         </Button>
                       </div>
@@ -516,7 +516,7 @@ export default function ProjectCreatePage() {
             </AccordionItem>
           </Accordion>
 
-          <div className="flex justify-end gap-4 mt-6">
+          <div className="flex flex-col sm:flex-row sm:justify-end gap-4 mt-6">
             <Button
               type="button"
               variant="outline"
